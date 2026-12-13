@@ -251,19 +251,20 @@ pages.push({ path: "/merch", title: "Merch and beer to go · Dark Horse Brewing 
 </div></div></section>` });
 
 /* ---------------- contact ---------------- */
-const mapsQ = encodeURIComponent(`${site.name} ${site.address.street} ${site.address.city} ${site.address.state} ${site.address.zip}`);
+// The address alone: a search for the name plus the address can open a list, or somebody else's listing.
+const mapsQ = encodeURIComponent(`${site.address.street} ${site.address.city} ${site.address.state} ${site.address.zip}`);
 pages.push({ path: "/contact", title: "Contact, hours and directions · Dark Horse Brewing Co.", desc: `${site.address.street}, ${site.address.city}, ${site.address.state}. ${site.phone}. Taproom, Commons Market, and General Store hours, a map, and a form that reaches a person.`, current: "/contact", body: `
 ${pageHero("Contact", "Come find us.", "Everything you need to get here is on this page, and the phone number is a phone number.")}
 <section style="padding-top:10px"><div class="wrap"><div class="grid g2" style="gap:40px;align-items:start">
   <div>
-    <div class="card" style="margin-bottom:18px"><div class="k">Address</div><p style="font-size:1.2rem;color:var(--ink2);font-weight:800;margin:6px 0">${site.address.street}<br>${site.address.city}, ${site.address.state} ${site.address.zip}</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn sm" href="https://www.google.com/maps/dir/?api=1&destination=${mapsQ}" rel="noopener">Directions</a><a class="btn sm ghost" href="tel:+1${site.phone.replace(/\D/g, "")}">Call ${site.phone}</a><a class="btn sm ghost" href="mailto:${site.email}">Email</a></div><p class="small mute" style="margin:12px 0 0">Beer to go and Commons Market orders: ext. 2.</p></div>
+    <div class="card" style="margin-bottom:18px"><div class="k">Address</div><p style="font-size:1.2rem;color:var(--ink2);font-weight:800;margin:6px 0">${site.address.street}<br>${site.address.city}, ${site.address.state} ${site.address.zip}</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=${mapsQ}" rel="noopener">Directions</a><a class="btn sm ghost" href="tel:+1${site.phone.replace(/\D/g, "")}">Call ${site.phone}</a><a class="btn sm ghost" href="mailto:${site.email}">Email</a></div><p class="small mute" style="margin:12px 0 0">Beer to go and Commons Market orders: ext. 2.</p></div>
     ${hoursScript()}${venueCards().replace('class="grid g3"', 'class="grid" style="gap:12px"')}
   </div>
   <div class="card"><h3>Send a message</h3><p class="mute small">Opens in your mail app with everything filled in, addressed to a person who reads it.</p>
     <form class="f" data-mailto="${site.email}"><input type="hidden" name="subject" value="Website message"><label class="fl">Name<input name="name" required autocomplete="name"></label><label class="fl">Email<input name="email" type="email" required autocomplete="email"></label><label class="fl">How can we help?<textarea name="message" required></textarea></label><button class="btn" type="submit">Send</button></form>
   </div>
 </div>
-<div class="mapwrap" style="margin-top:34px" data-map="https://www.google.com/maps?q=${mapsQ}&output=embed"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=${mapsQ}" rel="noopener" data-showmap>Show the map</a><a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&destination=${mapsQ}" rel="noopener">Directions</a></div>
+<div class="mapwrap" style="margin-top:34px" data-map="https://www.google.com/maps?q=${mapsQ}&amp;output=embed"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=${mapsQ}" rel="noopener" data-showmap>Show the map</a><a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=${mapsQ}" rel="noopener">Directions</a></div>
 </div></section>` });
 
 /* ---------------- about ---------------- */
